@@ -11,6 +11,10 @@ from pathlib import Path
 
 LINE = "I voted for both candidates; the recount elected the one who lost."
 
+# Competition cap: one line of at most 280 characters. Guard it at runtime
+# so a future edit to the line can never silently break the entry.
+assert len(LINE) <= 280, "one-liner exceeds the 280-character cap"
+
 OUTPUT_PATH = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
 
 
